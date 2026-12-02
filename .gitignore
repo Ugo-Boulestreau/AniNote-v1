@@ -1,0 +1,38 @@
+# Secrets et configuration locale ; conserver les exemples sans secret.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python : environnements, fichiers générés et caches.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Frontend : dépendances et fichiers générés.
+node_modules/
+.next/
+next-env.d.ts
+out/
+*.tsbuildinfo
+
+# Bases, couvertures, archives et configuration locale de sauvegarde.
+/data/
+/backend/data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Journaux et fichiers du système.
+*.log
+.DS_Store
+Thumbs.db

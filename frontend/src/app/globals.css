@@ -1,0 +1,54 @@
+@layer theme, base, radix, components, utilities;
+@import "tailwindcss";
+@import "@radix-ui/themes/styles.css" layer(radix);
+
+@theme {
+  --font-sans: Arial, Helvetica, sans-serif;
+  --color-canvas: #111111;
+  --color-panel: #1c1c1c;
+  --color-control: #161616;
+  --color-hover: #2a2a2a;
+  --color-line: #3a3a3a;
+  --color-control-line: #6b6b6b;
+  --color-main: #ededed;
+  --color-muted: #b0b0b0;
+  --color-accent: #9eb1ff;
+  --color-action: #3956b5;
+  --color-action-hover: #4763c6;
+  --color-danger: #ff9592;
+  --color-warning-panel: #302008;
+  --color-warning-line: #714f19;
+  --color-warning: #ffe7b3;
+  --color-tag-panel: #291f43;
+  --color-tag-line: #56468b;
+  --color-tag-text: #baa7ff;
+  --color-source-x: #7dd3fc;
+  --color-source-sakugablog: #fbbf24;
+  --color-source-youtube: #fda4af;
+  --color-source-other: #c4b5fd;
+}
+
+:root {
+  color-scheme: dark;
+  accent-color: var(--color-accent);
+}
+
+::selection {
+  background: var(--color-action-hover);
+  color: var(--color-main);
+}
+
+.note-content { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
+.note-content p { min-height: 1.7em; }
+.note-content p + p { margin-top: 0.35rem; }
+.note-content strong { font-weight: 700; }
+.note-content h2, .note-content h3, .note-content h4 { font-weight: 600; line-height: 1.35; margin-block: 0.45em 0.25em; }
+.note-content h2 { font-size: 1.25rem; }
+.note-content h3 { font-size: 1.125rem; }
+.note-content h4 { font-size: 1rem; }
+.note-content a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.note-content a:focus-visible { outline: 2px solid var(--color-accent); border-radius: 2px; }
+.app-navigation-link[data-active]:hover .rt-TabNavLinkInner { background-color: transparent; }
+
+.note-comment-anchor { text-decoration: underline dotted var(--color-accent); text-underline-offset: 3px; }
+.note-comment-anchor button { white-space: inherit; text-decoration: inherit; }
