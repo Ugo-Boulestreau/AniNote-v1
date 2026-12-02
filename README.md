@@ -126,3 +126,14 @@ npm.cmd --prefix frontend run lint
 npm.cmd --prefix frontend run typecheck
 npm.cmd --prefix frontend run build
 ```
+
+## Scripts AniNote
+
+| Script ou commande | Rôle et fonctionnement |
+| --- | --- |
+| [`backend/scripts/seed_demo.py`](backend/scripts/seed_demo.py) | Crée une bibliothèque fictive indépendante dans `data/demo/`. Le script conserve une démo déjà existante. Voir [Essayer la bibliothèque de démonstration](#essayer-la-bibliothèque-de-démonstration). |
+| [`scripts/test_anilist.py`](scripts/test_anilist.py) | Interroge l’API **AniNote**, qui doit déjà tourner. Depuis la racine, lance `uv run --project backend --locked python scripts/test_anilist.py --query Frieren` pour tester la recherche, ou remplace `--query Frieren` par `--anilist-id ID` pour la fiche ou `--relations ID` pour les relations. En mode relations, la sortie indique aussi le nombre de tentatives HTTP vers AniList. |
+| `npm.cmd --prefix frontend run generate:api` | Lance [`export_openapi.py`](backend/scripts/export_openapi.py), qui écrit le contrat FastAPI dans `frontend/openapi.json`. La commande génère ensuite `frontend/src/lib/api/schema.d.ts` à partir de ce contrat. À utiliser après une modification des routes ou des modèles. |
+| [`scripts/setup-google-backup.ps1`](scripts/setup-google-backup.ps1) | Configure la tâche de sauvegarde quotidienne sur Windows. Elle utilise un dossier déjà synchronisé par Google Drive pour ordinateur. Le mot de passe de chiffrement est stocké localement avec DPAPI. |
+| [`scripts/backup-to-google.ps1`](scripts/backup-to-google.ps1) | Lance une sauvegarde à la demande ou depuis la tâche quotidienne. Elle archive la base, le cache et les couvertures, vérifie l’archive chiffrée, puis la dépose dans le dossier synchronisé. La rétention est de cinq archives par défaut. Les modules Python [`backup_data.py`](backend/scripts/backup_data.py) et [`cloud_backup.py`](backend/scripts/cloud_backup.py) réalisent ces opérations. |
+| [`scripts/restore-google-backup.ps1`](scripts/restore-google-backup.ps1) | Restaure une archive choisie. Arrête d’abord l’API. Le module [`restore_cloud_backup.py`](backend/scripts/restore_cloud_backup.py) valide l’archive et prépare une sauvegarde de sécurité des données existantes avant d’installer les données restaurées. |
